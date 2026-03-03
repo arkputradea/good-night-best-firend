@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kado Selamat Malam 🎁🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+height:100vh;
+overflow:hidden;
+background:radial-gradient(circle at bottom,#141e30,#090a0f);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+transition:background 2s ease;
+}
+
+/* NEBULA */
+.nebula{
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle,#4facfe22,transparent 60%);
+animation:rotateNebula 60s linear infinite;
+}
+
+@keyframes rotateNebula{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* BULAN */
+.moon{
+position:absolute;
+top:10%;
+right:10%;
+width:120px;
+height:120px;
+background:radial-gradient(circle at 30% 30%,#fff,#ccc);
+border-radius:50%;
+box-shadow:0 0 40px #fff;
+animation:floatMoon 6s ease-in-out infinite;
+}
+
+@keyframes floatMoon{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(15px);}
+}
+
+/* STAR */
+.star{
+position:absolute;
+width:2px;height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+pointer-events:none;
+}
+
+@keyframes twinkle{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+/* SHOOTING STAR */
+.shooting{
+position:absolute;
+width:2px;height:120px;
+background:linear-gradient(-45deg,white,transparent);
+animation:shoot 2s ease-out forwards;
+pointer-events:none;
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0) rotate(45deg);opacity:1;}
+100%{transform:translate(600px,600px) rotate(45deg);opacity:0;}
+}
+
+/* GIFT */
+.gift-container{
+position:relative;
+z-index:10;
+cursor:pointer;
+transition:transform 0.5s ease;
+}
+
+.gift-container:hover{
+transform:scale(1.05);
+}
+
+.gift-box{
+width:150px;
+height:150px;
+background:#ff6fa5;
+border-radius:15px;
+position:relative;
+}
+
+.lid{
+width:160px;
+height:35px;
+background:#ff9ed1;
+position:absolute;
+top:-35px;
+left:-5px;
+border-radius:10px;
+transform-origin:bottom center;
+transition:transform 1s ease;
+}
+
+.ribbon-v{
+position:absolute;
+width:30px;
+height:150px;
+background:#fff;
+left:50%;
+transform:translateX(-50%);
+}
+
+.ribbon-h{
+position:absolute;
+width:150px;
+height:30px;
+background:#fff;
+top:50%;
+transform:translateY(-50%);
+}
+
+.glow{
+position:absolute;
+width:200px;
+height:200px;
+background:radial-gradient(circle,#fff6,transparent 70%);
+top:-50px;
+left:-25px;
+opacity:0;
+transition:opacity 1s ease;
+pointer-events:none;
+}
+
+/* MESSAGE */
+.message{
+position:absolute;
+opacity:0;
+transform:scale(0.8);
+transition:all 1s ease;
+max-width:600px;
+padding:30px;
+}
+
+.message.show{
+opacity:1;
+transform:scale(1);
+}
+
+h1{
+font-size:30px;
+margin-bottom:20px;
+animation:glowText 3s infinite alternate;
+}
+
+@keyframes glowText{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 30px #ff9ed1;}
+}
+
+/* CONFETTI */
+.confetti{
+position:absolute;
+width:8px;height:8px;
+border-radius:50%;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+from{transform:translateY(-10px) rotate(0);}
+to{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* SPARKLE */
+.spark{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+pointer-events:none;
+animation:sparkFade 1s ease forwards;
+}
+
+@keyframes sparkFade{
+to{opacity:0;transform:scale(3);}
+}
+
+/* RAIN EFFECT */
+.rain {
+position: absolute;
+width: 2px;
+height: 15px;
+background: linear-gradient(to bottom, #ffffffaa, transparent);
+opacity: 0.6;
+pointer-events: none;
+animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+from {
+    transform: translateY(-20px);
+}
+to {
+    transform: translateY(110vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="nebula"></div>
+<div class="moon"></div>
+
+<div class="gift-container" onclick="openGift()" id="gift">
+<div class="glow" id="glow"></div>
+<div class="lid" id="lid"></div>
+<div class="gift-box">
+<div class="ribbon-v"></div>
+<div class="ribbon-h"></div>
+</div>
+</div>
+
+<div class="message" id="message">
+<h1>🌙✨ Selamat Malam Bestie ✨🌙</h1>
+<p>
+Untuk Kak Yuna 💖<br><br>
+Untuk Kak Uciw 😆💕<br><br>
+Untuk Azka 🌊✨<br><br>
+Untuk Kak Cinnamon 🍪💛<br><br>
+Semoga malam ini penuh mimpi indah,  
+tenang, nyaman, dan bahagia 🌟💤
+</p>
+</div>
+
+<script>
+// STARS
+for(let i=0;i<150;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+star.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(star);
+}
+
+// SHOOTING STAR LOOP
+setInterval(()=>{
+let sh=document.createElement("div");
+sh.className="shooting";
+sh.style.top=Math.random()*40+"vh";
+sh.style.left=Math.random()*40+"vw";
+document.body.appendChild(sh);
+setTimeout(()=>sh.remove(),2000);
+},3000);
+
+// OPEN GIFT
+function openGift(){
+let lid=document.getElementById("lid");
+let glow=document.getElementById("glow");
+let gift=document.getElementById("gift");
+
+lid.style.transform="rotateX(120deg)";
+glow.style.opacity="1";
+gift.style.transform="scale(1.1)";
+
+document.body.style.background="radial-gradient(circle at bottom,#243b55,#141e30)";
+
+setTimeout(()=>{
+gift.style.display="none";
+document.getElementById("message").classList.add("show");
+},900);
+
+for(let i=0;i<100;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.backgroundColor="hsl("+Math.random()*360+",100%,70%)";
+c.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+}
+
+// MOUSE SPARKLE
+document.addEventListener("mousemove",(e)=>{
+let s=document.createElement("div");
+s.className="spark";
+s.style.left=e.pageX+"px";
+s.style.top=e.pageY+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1000);
+});
+</script>
+
+</body>
+</html>
